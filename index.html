@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAMO — Tu ciudad en movimiento</title>
+<meta name="description" content="Aplicación de transporte para Atalaya: viajes en la ciudad, pasajes en colectivo y alquiler de vehículos.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --fondo:#0B0D0C; --sup:#171B19; --linea:#2A302D; --tinta:#EEF2EF; --tenue:#A3ADA7; --marca:#C0F83C; --peligro:#FF7A6B; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; background:var(--fondo); color:var(--tinta); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .marco { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--linea); margin-bottom:28px; }
+  header img { height: 34px; width:auto; display:block; }
+  nav a { color:var(--tenue); text-decoration:none; margin-left:16px; font-size:15px; }
+  nav a:hover, nav a[aria-current] { color:var(--marca); }
+  h1 { font-size: 28px; line-height:1.25; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  p, li { color: var(--tinta); }
+  .tenue { color: var(--tenue); font-size: 15px; }
+  a { color: var(--marca); }
+  .tarjeta { background: var(--sup); border:1px solid var(--linea); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+  .boton { display:inline-block; background:var(--marca); color:#0B0D0C; font-weight:600; text-decoration:none; padding:13px 20px; border-radius:12px; margin:6px 8px 6px 0; }
+  .boton.sec { background:transparent; color:var(--tinta); border:1px solid var(--linea); }
+  ol li, ul li { margin: 6px 0; }
+  .lema { color: var(--marca); font-weight:600; margin:0 0 12px; }
+  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--linea); color:var(--tenue); font-size:14px; }
+  @media (max-width: 480px) { nav a { margin-left:10px; font-size:14px; } h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="marco">
+<header>
+  <a href="./"><img src="logo-vamo.png" alt="VAMO"></a>
+  <nav><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></nav>
+</header>
+
+<h1>VAMO</h1>
+<p class="lema">Tu ciudad en movimiento</p>
+<p>Aplicación de transporte para Atalaya, Ucayali: pide un viaje en la ciudad, compra tu pasaje en colectivo hacia otras localidades o alquila un vehículo por día o por destino. Pagas directo al conductor, en efectivo o por Yape o Plin.</p>
+<p><a class="boton" href="https://github.com/sschanks-smso/vamo-descargas/releases/latest/download/vamo.apk">Descargar para Android</a></p>
+<div class="tarjeta">
+  <strong>Información</strong>
+  <ul>
+    <li><a href="privacidad.html">Política de privacidad</a></li>
+    <li><a href="eliminar-cuenta.html">Cómo eliminar tu cuenta y tus datos</a></li>
+    <li>Soporte por WhatsApp: <span data-soporte-texto>se indica en la pestaña Cuenta de la aplicación</span></li>
+  </ul>
+</div>
+<footer>VAMO · Atalaya, Ucayali, Perú · Responsable: Sandro Marcelo Schanks Ochoa</footer>
+</div>
+<script>
+(async () => {
+  const ponerTexto = (n) => document.querySelectorAll('[data-soporte-texto]').forEach((e) => { e.textContent = '+51 ' + n; });
+  try {
+    const r = await fetch("https://wwfwnxsmafkphcnbmewg.supabase.co/rest/v1/rpc/version_app", { method: 'POST',
+      headers: { apikey: "sb_publishable_19AAeOdoSIW0h_IeWQUIcQ_OflPACyA", 'Content-Type': 'application/json' }, body: '{}' });
+    const d = await r.json();
+    if (!d || !d.soporte) return;
+    ponerTexto(d.soporte);
+    document.querySelectorAll('[data-soporte]').forEach((a) => {
+      a.href = 'https://wa.me/51' + d.soporte + '?text=' + encodeURIComponent(a.dataset.soporte);
+      a.hidden = false;
+    });
+    document.querySelectorAll('[data-sin-soporte]').forEach((e) => { e.hidden = true; });
+  } catch (e) { /* sin conexión: queda el texto alternativo */ }
+})();
+</script>
+</body>
+</html>
